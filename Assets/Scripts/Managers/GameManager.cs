@@ -1,4 +1,6 @@
 using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace SpaceInvaders.Managers
 {
@@ -14,16 +16,28 @@ namespace SpaceInvaders.Managers
 
         public void RestartGame()
         {
-            SetGameState(GameState.Playing);
-            // Здесь будет логика ресета всех систем
+            // Перезагрузка текущей сцены
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
-        public void SetGameState(GameState newState) // Сделаем публичным
+        public void SetGameState(GameState newState)
         {
             if (CurrentState == newState) return;
 
             CurrentState = newState;
             OnGameStateChanged?.Invoke(newState);
+
+            // Остановка/возобновление времени при смене состояния
+            switch (newState)
+            {
+                case GameState.Playing:
+                    Time.timeScale = 1f;
+                    break;
+                case GameState.GameOver:
+                case GameState.Victory:
+                    Time.timeScale = 0f; // Останавливаем игру
+                    break;
+            }
         }
     }
 }
