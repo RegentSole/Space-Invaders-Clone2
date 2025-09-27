@@ -1,4 +1,3 @@
-// Enemies/EnemyFormationManager.cs
 using System.Collections.Generic;
 using UnityEngine;
 using SpaceInvaders.Managers;

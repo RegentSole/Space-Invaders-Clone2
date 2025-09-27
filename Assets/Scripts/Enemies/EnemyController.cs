@@ -1,4 +1,3 @@
-// Enemies/EnemyController.cs
 using UnityEngine;
 using UnityEngine.Events;
 using SpaceInvaders.Managers;

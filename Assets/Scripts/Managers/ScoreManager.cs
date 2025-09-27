@@ -1,4 +1,3 @@
-// Managers/ScoreManager.cs
 using UnityEngine;
 using UnityEngine.Events;
 

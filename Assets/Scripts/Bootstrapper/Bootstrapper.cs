@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using SpaceInvaders.Managers;
 
@@ -16,6 +14,9 @@ namespace SpaceInvaders
 
             var gameManager = new GameManager();
             ServiceLocator.Instance.Register<IGameManager>(gameManager);
+
+            var scoreManager = new ScoreManager();
+            ServiceLocator.Instance.Register(scoreManager);
 
             gameManager.Initialize();
         }

@@ -1,4 +1,3 @@
-// Bullets/BulletCollisionHandler.cs
 using UnityEngine;
 using SpaceInvaders.Player;
 using SpaceInvaders.Enemies;
