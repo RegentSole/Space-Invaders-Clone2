@@ -8,7 +8,7 @@ namespace SpaceInvaders.Enemies
     {
         [SerializeField] private int health = 1;
         [SerializeField] private int scoreValue = 10;
-        [SerializeField] private UnityEvent onEnemyDeath;
+        [SerializeField] public UnityEvent onEnemyDeath; // Сделаем публичным
 
         private EnemyFormationManager _formationManager;
         private IGameManager _gameManager;

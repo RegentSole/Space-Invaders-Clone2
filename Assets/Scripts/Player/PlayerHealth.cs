@@ -7,8 +7,8 @@ namespace SpaceInvaders.Player
     public class PlayerHealth : MonoBehaviour
     {
         [SerializeField] private int maxHealth = 3;
-        [SerializeField] private UnityEvent<int> onHealthChanged;
-        [SerializeField] private UnityEvent onPlayerDeath;
+        [SerializeField] public UnityEvent<int> onHealthChanged; // Сделаем публичным
+        [SerializeField] public UnityEvent onPlayerDeath; // Сделаем публичным
 
         private int _currentHealth;
         private IGameManager _gameManager;

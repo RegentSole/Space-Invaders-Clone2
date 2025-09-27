@@ -40,7 +40,10 @@ namespace SpaceInvaders.UI
 
         private void InitializeUI()
         {
-            UpdateHealthUI(_playerHealth.MaxHealth);
+            if (_playerHealth != null)
+            {
+                UpdateHealthUI(_playerHealth.MaxHealth);
+            }
             UpdateScore(0);
             gameOverPanel.SetActive(false);
             victoryPanel.SetActive(false);

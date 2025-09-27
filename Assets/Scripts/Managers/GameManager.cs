@@ -1,24 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using System;
 
-namespace SpaceInvaders
+namespace SpaceInvaders.Managers
 {
-    public interface IGameManager
-    {
-        GameState CurrentState { get; }
-        event Action<GameState> OnGameStateChanged;
-        void Initialize();
-        void RestartGame();
-    }
-
-    public enum GameState
-    {
-        Playing,
-        GameOver,
-        Victory
-    }
-
     public class GameManager : IGameManager
     {
         public GameState CurrentState { get; private set; }
@@ -35,7 +18,7 @@ namespace SpaceInvaders
             // Здесь будет логика ресета всех систем
         }
 
-        private void SetGameState(GameState newState)
+        public void SetGameState(GameState newState) // Сделаем публичным
         {
             if (CurrentState == newState) return;
 

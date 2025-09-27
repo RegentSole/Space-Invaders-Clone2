@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using System;
 
 namespace SpaceInvaders.Managers
@@ -11,6 +8,7 @@ namespace SpaceInvaders.Managers
         event Action<GameState> OnGameStateChanged;
         void Initialize();
         void RestartGame();
+        void SetGameState(GameState newState); // Добавим этот метод
     }
 
     public enum GameState
