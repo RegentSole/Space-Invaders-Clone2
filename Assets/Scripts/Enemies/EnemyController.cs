@@ -1,6 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
+// Enemies/EnemyController.cs
 using UnityEngine;
+using UnityEngine.Events;
+using SpaceInvaders.Managers;
 
 namespace SpaceInvaders.Enemies
 {
@@ -8,6 +9,16 @@ namespace SpaceInvaders.Enemies
     {
         [SerializeField] private int health = 1;
         [SerializeField] private int scoreValue = 10;
+        [SerializeField] private UnityEvent onEnemyDeath;
+
+        private EnemyFormationManager _formationManager;
+        private IGameManager _gameManager;
+
+        private void Start()
+        {
+            _formationManager = GetComponentInParent<EnemyFormationManager>();
+            _gameManager = ServiceLocator.Instance.Get<IGameManager>();
+        }
 
         public void TakeDamage(int damage)
         {
@@ -18,7 +29,10 @@ namespace SpaceInvaders.Enemies
 
         private void Die()
         {
-            // Уведомление о получении очков
+            onEnemyDeath?.Invoke();
+            _formationManager?.RemoveEnemy(this);
+
+            // TODO: Добавить систему очков
             Destroy(gameObject);
         }
     }
