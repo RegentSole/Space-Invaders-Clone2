@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-// Player/PlayerInputController.cs
 using UnityEngine;
 using SpaceInvaders.Managers;
 
