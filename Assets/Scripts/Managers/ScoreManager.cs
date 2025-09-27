@@ -1,11 +1,10 @@
-using UnityEngine;
 using UnityEngine.Events;
 
 namespace SpaceInvaders.Managers
 {
-    public class ScoreManager : MonoBehaviour
+    public class ScoreManager
     {
-        [SerializeField] public UnityEvent<int> onScoreChanged; // Сделаем публичным
+        public UnityEvent<int> onScoreChanged { get; } = new UnityEvent<int>();
 
         private int _currentScore;
 
@@ -14,13 +13,13 @@ namespace SpaceInvaders.Managers
         public void AddScore(int points)
         {
             _currentScore += points;
-            onScoreChanged?.Invoke(_currentScore);
+            onScoreChanged.Invoke(_currentScore);
         }
 
         public void ResetScore()
         {
             _currentScore = 0;
-            onScoreChanged?.Invoke(_currentScore);
+            onScoreChanged.Invoke(_currentScore);
         }
     }
 }

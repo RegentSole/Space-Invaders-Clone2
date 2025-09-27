@@ -27,9 +27,7 @@ namespace SpaceInvaders
             var gameManager = new GameManager();
             ServiceLocator.Instance.Register<IGameManager>(gameManager);
 
-            // ScoreManager должен быть MonoBehaviour, создадим его в сцене
-            var scoreManagerObject = new GameObject("ScoreManager");
-            var scoreManager = scoreManagerObject.AddComponent<ScoreManager>();
+            var scoreManager = new ScoreManager();
             ServiceLocator.Instance.Register(scoreManager);
 
             gameManager.Initialize();
