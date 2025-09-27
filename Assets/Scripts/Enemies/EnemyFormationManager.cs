@@ -29,6 +29,24 @@ namespace SpaceInvaders.Enemies
         private Camera _mainCamera;
         private IGameManager _gameManager;
 
+        public bool HasEnemies()
+        {
+            return _enemies.Count > 0;
+        }
+
+        public EnemyController GetRandomEnemy()
+        {
+            if (_enemies.Count == 0) return null;
+
+            var randomIndex = Random.Range(0, _enemies.Count);
+            return _enemies[randomIndex];
+        }
+
+        public List<EnemyController> GetEnemies()
+        {
+            return new List<EnemyController>(_enemies);
+        }
+
         private void Start()
         {
             _mainCamera = Camera.main;
