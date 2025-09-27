@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using SpaceInvaders.Managers;
 using SpaceInvaders.Player;
+using SpaceInvaders.Enemies;
 
 namespace SpaceInvaders.UI
 {
@@ -18,24 +19,38 @@ namespace SpaceInvaders.UI
         [Header("Game Over/Victory Panels")]
         [SerializeField] private GameObject gameOverPanel;
         [SerializeField] private GameObject victoryPanel;
+        [SerializeField] private TextMeshProUGUI finalScoreText;
+        [SerializeField] private Button restartButton;
 
         private PlayerHealth _playerHealth;
         private IGameManager _gameManager;
+        private ScoreManager _scoreManager;
         private int _score;
 
         private void Start()
         {
             _gameManager = ServiceLocator.Instance.Get<IGameManager>();
+            _scoreManager = ServiceLocator.Instance.Get<ScoreManager>();
             _playerHealth = FindObjectOfType<PlayerHealth>();
 
+            InitializeEventListeners();
+            InitializeUI();
+            SetupRestartButton();
+        }
+
+        private void InitializeEventListeners()
+        {
             if (_playerHealth != null)
             {
                 _playerHealth.onHealthChanged.AddListener(UpdateHealthUI);
             }
 
-            _gameManager.OnGameStateChanged += OnGameStateChanged;
+            if (_scoreManager != null)
+            {
+                _scoreManager.onScoreChanged.AddListener(UpdateScore);
+            }
 
-            InitializeUI();
+            _gameManager.OnGameStateChanged += OnGameStateChanged;
         }
 
         private void InitializeUI()
@@ -47,6 +62,11 @@ namespace SpaceInvaders.UI
             UpdateScore(0);
             gameOverPanel.SetActive(false);
             victoryPanel.SetActive(false);
+        }
+
+        private void SetupRestartButton()
+        {
+            restartButton.onClick.AddListener(() => _gameManager.RestartGame());
         }
 
         private void UpdateHealthUI(int currentHealth)
@@ -62,7 +82,7 @@ namespace SpaceInvaders.UI
             }
         }
 
-        public void UpdateScore(int newScore)
+        private void UpdateScore(int newScore)
         {
             _score = newScore;
             scoreText.text = $"Score: {_score}";
@@ -72,6 +92,11 @@ namespace SpaceInvaders.UI
         {
             gameOverPanel.SetActive(newState == GameState.GameOver);
             victoryPanel.SetActive(newState == GameState.Victory);
+
+            if (newState == GameState.GameOver || newState == GameState.Victory)
+            {
+                finalScoreText.text = $"Final Score: {_score}";
+            }
         }
 
         private void OnDestroy()
