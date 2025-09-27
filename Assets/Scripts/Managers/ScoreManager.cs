@@ -5,7 +5,7 @@ namespace SpaceInvaders.Managers
 {
     public class ScoreManager : MonoBehaviour
     {
-        [SerializeField] private UnityEvent<int> onScoreChanged;
+        [SerializeField] public UnityEvent<int> onScoreChanged; // Сделаем публичным
 
         private int _currentScore;
 
