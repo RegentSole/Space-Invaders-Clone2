@@ -1,3 +1,4 @@
+// Enemies/EnemyController.cs
 using UnityEngine;
 using UnityEngine.Events;
 using SpaceInvaders.Managers;
@@ -13,12 +14,28 @@ namespace SpaceInvaders.Enemies
         private EnemyFormationManager _formationManager;
         private IGameManager _gameManager;
         private ScoreManager _scoreManager;
+        private bool _isInitialized = false;
 
         private void Start()
         {
+            Initialize();
+        }
+
+        private void Initialize()
+        {
             _formationManager = GetComponentInParent<EnemyFormationManager>();
-            _gameManager = ServiceLocator.Instance.Get<IGameManager>();
-            _scoreManager = ServiceLocator.Instance.Get<ScoreManager>();
+
+            try
+            {
+                _gameManager = ServiceLocator.Instance.Get<IGameManager>();
+                _scoreManager = ServiceLocator.Instance.Get<ScoreManager>();
+                _isInitialized = true;
+            }
+            catch (System.Exception)
+            {
+                _isInitialized = false;
+                Invoke(nameof(Initialize), 0.1f);
+            }
         }
 
         public void TakeDamage(int damage)
@@ -30,6 +47,8 @@ namespace SpaceInvaders.Enemies
 
         private void Die()
         {
+            if (!_isInitialized) return;
+
             onEnemyDeath?.Invoke();
             _scoreManager?.AddScore(scoreValue);
             _formationManager?.RemoveEnemy(this);

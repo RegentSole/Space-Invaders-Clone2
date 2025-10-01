@@ -1,3 +1,4 @@
+// Player/PlayerHealth.cs
 using UnityEngine;
 using UnityEngine.Events;
 using SpaceInvaders.Managers;
@@ -7,25 +8,43 @@ namespace SpaceInvaders.Player
     public class PlayerHealth : MonoBehaviour
     {
         [SerializeField] private int maxHealth = 3;
-        [SerializeField] public UnityEvent<int> onHealthChanged; // Сделаем публичным
-        [SerializeField] public UnityEvent onPlayerDeath; // Сделаем публичным
+        [SerializeField] public UnityEvent<int> onHealthChanged;
+        [SerializeField] public UnityEvent onPlayerDeath;
 
         private int _currentHealth;
         private IGameManager _gameManager;
+        private bool _isInitialized = false;
 
         public int CurrentHealth => _currentHealth;
         public int MaxHealth => maxHealth;
 
         private void Start()
         {
-            _gameManager = ServiceLocator.Instance.Get<IGameManager>();
+            Initialize();
+        }
+
+        private void Initialize()
+        {
             _currentHealth = maxHealth;
             onHealthChanged?.Invoke(_currentHealth);
+
+            // Пытаемся получить GameManager, но не падаем если он еще не доступен
+            try
+            {
+                _gameManager = ServiceLocator.Instance.Get<IGameManager>();
+                _isInitialized = true;
+            }
+            catch (System.Exception)
+            {
+                _isInitialized = false;
+                // Попробуем снова в следующем кадре
+                Invoke(nameof(Initialize), 0.1f);
+            }
         }
 
         public void TakeDamage(int damage)
         {
-            if (_currentHealth <= 0) return;
+            if (!_isInitialized || _currentHealth <= 0) return;
 
             _currentHealth -= damage;
             onHealthChanged?.Invoke(_currentHealth);
@@ -33,7 +52,7 @@ namespace SpaceInvaders.Player
             if (_currentHealth <= 0)
             {
                 onPlayerDeath?.Invoke();
-                _gameManager.SetGameState(GameState.GameOver);
+                _gameManager?.SetGameState(GameState.GameOver);
             }
         }
 

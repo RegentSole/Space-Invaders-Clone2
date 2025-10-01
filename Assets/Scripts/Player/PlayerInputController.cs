@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+// Player/PlayerInputController.cs
 using UnityEngine;
 using SpaceInvaders.Managers;
 
@@ -10,17 +9,32 @@ namespace SpaceInvaders.Player
         private PlayerMovement _movement;
         private PlayerShooting _shooting;
         private IGameManager _gameManager;
+        private bool _isInitialized = false;
 
         private void Start()
         {
             _movement = GetComponent<PlayerMovement>();
             _shooting = GetComponent<PlayerShooting>();
-            _gameManager = ServiceLocator.Instance.Get<IGameManager>();
+            Initialize();
+        }
+
+        private void Initialize()
+        {
+            try
+            {
+                _gameManager = ServiceLocator.Instance.Get<IGameManager>();
+                _isInitialized = true;
+            }
+            catch (System.Exception)
+            {
+                _isInitialized = false;
+                Invoke(nameof(Initialize), 0.1f);
+            }
         }
 
         private void Update()
         {
-            if (_gameManager.CurrentState != GameState.Playing) return;
+            if (!_isInitialized || _gameManager.CurrentState != GameState.Playing) return;
 
             HandleMovement();
             HandleShooting();
