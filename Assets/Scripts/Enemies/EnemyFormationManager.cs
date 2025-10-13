@@ -12,6 +12,7 @@ namespace SpaceInvaders.Enemies
         [SerializeField] private int rows = 5;
         [SerializeField] private int columns = 11;
         [SerializeField] private float spacing = 0.5f;
+        [SerializeField] private float startYPosition = 2f;
 
         [Header("Movement Settings")]
         [SerializeField] private float stepDownInterval = 1f;
@@ -90,25 +91,50 @@ namespace SpaceInvaders.Enemies
             _rightBoundary = screenBounds.x - boundaryOffset;
         }
 
+        // Enemies/EnemyFormationManager.cs (обновленный метод CreateFormation)
         private void CreateFormation()
         {
+            // Очищаем список врагов перед созданием новой формации
+            _enemies.Clear();
+
+            // Удаляем старых врагов если есть
+            foreach (Transform child in transform)
+            {
+                Destroy(child.gameObject);
+            }
+
+            // Рассчитываем начальную позицию для центрирования формации
+            float formationWidth = (columns - 1) * spacing;
+            float formationHeight = (rows - 1) * spacing;
+
+            float startX = -formationWidth / 2f; // Центрируем по X
+            float startY = startYPosition; // Начальная позиция по Y
+
             for (int row = 0; row < rows; row++)
             {
                 for (int col = 0; col < columns; col++)
                 {
-                    var position = new Vector3(col * spacing, -row * spacing, 0);
+                    // Позиция для текущего врага
+                    float x = startX + col * spacing;
+                    float y = startY - row * spacing; // Каждый следующий ряд ниже
+
+                    Vector3 position = new Vector3(x, y, 0);
+
                     var enemy = Instantiate(enemyPrefab, position, Quaternion.identity, transform);
                     var enemyController = enemy.GetComponent<EnemyController>();
+
                     if (enemyController != null)
                     {
                         _enemies.Add(enemyController);
-
-                        // Подписываемся на смерть врага
                         enemyController.onEnemyDeath.AddListener(() => OnEnemyDeath(enemyController));
                     }
                 }
             }
+
+            Debug.Log($"Enemy formation created: {rows} rows, {columns} columns, at Y={startYPosition}");
         }
+
+
 
         private void MoveFormation()
         {

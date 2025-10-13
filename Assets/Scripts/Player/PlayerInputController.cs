@@ -34,22 +34,33 @@ namespace SpaceInvaders.Player
 
         private void Update()
         {
-            if (!_isInitialized || _gameManager.CurrentState != GameState.Playing) return;
+            if (!_isInitialized) return;
 
             HandleMovement();
+
+            if (_gameManager.CurrentState != GameState.Playing) return;
+
             HandleShooting();
             HandleRestart();
         }
 
         private void HandleMovement()
         {
-            float horizontalInput = Input.GetAxis("Horizontal");
+            // Используем GetKey для более плавного движения
+            float horizontalInput = 0f;
+
+            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
+                horizontalInput = -1f;
+            else if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
+                horizontalInput = 1f;
+
             _movement.Move(horizontalInput);
         }
 
         private void HandleShooting()
         {
-            if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
+            // Проверяем обе кнопки стрельбы
+            if (Input.GetKey(KeyCode.Space) || Input.GetMouseButton(0))
             {
                 _shooting.Shoot();
             }
