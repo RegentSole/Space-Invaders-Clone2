@@ -146,16 +146,22 @@ PrefabInstance:
     - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1534168830}
+      objectReference: {fileID: 566942045}
     - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
-    - target: {fileID: 5200664626841814677, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
-      propertyPath: m_text
-      value: 'Restart
-
-'
+    - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: RestartManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7834537898478034260, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
       propertyPath: m_Pivot.x
@@ -262,7 +268,7 @@ GameObject:
   - component: {fileID: 87164498}
   - component: {fileID: 87164497}
   - component: {fileID: 87164496}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -1058,6 +1064,7 @@ GameObject:
   m_Component:
   - component: {fileID: 566942043}
   - component: {fileID: 566942044}
+  - component: {fileID: 566942045}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -1091,6 +1098,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3fce2f1dc79ad4bd1863a0782177e802, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &566942045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 566942041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eb92ca0600744ee5b1bbb66338cb937, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &641982000
@@ -1508,7 +1527,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!224 &1306507754
 RectTransform:
@@ -1620,7 +1639,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1368015989}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1858,11 +1877,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1534168830 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9030141122830783403, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
-  m_PrefabInstance: {fileID: 33280305}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1608420829
 GameObject:
   m_ObjectHideFlags: 0
@@ -2147,6 +2161,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1479321469}
     m_Modifications:
+    - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 566942045}
+    - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: RestartManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694704453803735822, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7834537898478034260, guid: 97e5c23a347f1478a860688ee704eec7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
