@@ -12,7 +12,6 @@ namespace SpaceInvaders.Bullets
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            // Для отладки
             Debug.Log($"Bullet hit: {other.name}, Tag: {other.tag}, isPlayerBullet: {isPlayerBullet}");
 
             if (isPlayerBullet)
@@ -48,7 +47,6 @@ namespace SpaceInvaders.Bullets
                 }
             }
 
-            // Уничтожаем пулю при столкновении с границами
             if (other.CompareTag("Boundary"))
             {
                 Destroy(gameObject);

@@ -16,7 +16,6 @@ namespace SpaceInvaders.Player
         {
             _gameSettings = ServiceLocator.Instance.Get<GameSettings>();
 
-            // Проверяем настройки
             if (bulletPrefab == null)
             {
                 Debug.LogError("BulletPrefab is not assigned in PlayerShooting!");
@@ -32,14 +31,12 @@ namespace SpaceInvaders.Player
         {
             if (bulletPrefab == null || firePoint == null) return;
 
-            // Проверяем кд
             if (Time.time - _lastFireTime < fireCooldown) return;
 
-            // Создаем пулю
             Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
             _lastFireTime = Time.time;
 
-            Debug.Log("Player shot!"); // Для отладки
+            Debug.Log("Player shot!"); 
         }
     }
 }

@@ -16,7 +16,6 @@ namespace SpaceInvaders.Managers
 
         public void RestartGame()
         {
-            // Перезагрузка текущей сцены
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
@@ -27,7 +26,6 @@ namespace SpaceInvaders.Managers
             CurrentState = newState;
             OnGameStateChanged?.Invoke(newState);
 
-            // Остановка/возобновление времени при смене состояния
             switch (newState)
             {
                 case GameState.Playing:
@@ -35,7 +33,7 @@ namespace SpaceInvaders.Managers
                     break;
                 case GameState.GameOver:
                 case GameState.Victory:
-                    Time.timeScale = 0f; // Останавливаем игру
+                    Time.timeScale = 0f; 
                     break;
             }
         }

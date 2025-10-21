@@ -11,7 +11,6 @@ namespace SpaceInvaders.Bullets
 
         private void Start()
         {
-            // Автоматически уничтожаем пулю через 3 секунды на всякий случай
             Destroy(gameObject, 3f);
         }
 
@@ -21,7 +20,6 @@ namespace SpaceInvaders.Bullets
             var direction = isPlayerBullet ? Vector3.up : Vector3.down;
             transform.Translate(direction * speed * Time.deltaTime);
 
-            // Уничтожение при выходе за экран
             if (!IsOnScreen())
                 Destroy(gameObject);
         }

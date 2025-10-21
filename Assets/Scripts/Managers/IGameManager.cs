@@ -8,7 +8,7 @@ namespace SpaceInvaders.Managers
         event Action<GameState> OnGameStateChanged;
         void Initialize();
         void RestartGame();
-        void SetGameState(GameState newState); // Добавим этот метод
+        void SetGameState(GameState newState);
     }
 
     public enum GameState

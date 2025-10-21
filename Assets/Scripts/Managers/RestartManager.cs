@@ -7,7 +7,6 @@ public class RestartManager : MonoBehaviour
 {
     public void RestartGame()
     {
-        // Перезагрузка текущей сцены
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

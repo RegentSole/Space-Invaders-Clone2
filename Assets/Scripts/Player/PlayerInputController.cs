@@ -46,7 +46,6 @@ namespace SpaceInvaders.Player
 
         private void HandleMovement()
         {
-            // Используем GetKey для более плавного движения
             float horizontalInput = 0f;
 
             if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
@@ -59,7 +58,6 @@ namespace SpaceInvaders.Player
 
         private void HandleShooting()
         {
-            // Проверяем обе кнопки стрельбы
             if (Input.GetKey(KeyCode.Space) || Input.GetMouseButton(0))
             {
                 _shooting.Shoot();
